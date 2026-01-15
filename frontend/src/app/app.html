@@ -1,0 +1,25 @@
+<div class="layout-wrapper">
+  <div class="surface-overlay py-3 px-6 shadow-2 flex justify-content-between align-items-center relative z-2"
+    style="min-height: 80px">
+    <div class="flex align-items-center">
+      <i class="pi pi-briefcase text-4xl text-primary mr-3"></i>
+      <span class="text-900 font-bold text-2xl line-height-3 mr-8">TMDigital Leads</span>
+    </div>
+
+    <div class="flex align-items-center gap-4">
+      <a routerLink="/dashboard" routerLinkActive="text-primary font-bold"
+        class="cursor-pointer text-700 hover:text-primary transition-colors transition-duration-150 p-ripple no-underline"
+        [routerLinkActiveOptions]="{exact: true}">
+        <i class="pi pi-home mr-2"></i>Dashboard
+      </a>
+      <a routerLink="/leads" routerLinkActive="text-primary font-bold"
+        class="cursor-pointer text-700 hover:text-primary transition-colors transition-duration-150 p-ripple no-underline">
+        <i class="pi pi-users mr-2"></i>Leads
+      </a>
+    </div>
+  </div>
+
+  <div class="p-4" style="background-color: var(--surface-ground); min-height: calc(100vh - 80px)">
+    <router-outlet></router-outlet>
+  </div>
+</div>

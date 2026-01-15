@@ -1,0 +1,47 @@
+<div class="card p-4">
+    <h2 class="text-2xl font-bold mb-4">{{ isEditMode ? 'Editar Lead' : 'Novo Lead' }}</h2>
+
+    <form [formGroup]="leadForm" (ngSubmit)="onSubmit()" class="flex flex-column gap-3">
+        <div class="flex flex-column gap-2">
+            <label htmlFor="name">Nome Completo</label>
+            <input pInputText id="name" formControlName="name" />
+        </div>
+
+        <div class="flex gap-3">
+            <div class="flex-1 flex flex-column gap-2">
+                <label htmlFor="cpf">CPF</label>
+                <input pInputText id="cpf" formControlName="cpf" />
+            </div>
+            <div class="flex-1 flex flex-column gap-2">
+                <label htmlFor="phone">Telefone</label>
+                <input pInputText id="phone" formControlName="phone" />
+            </div>
+        </div>
+
+        <div class="flex flex-column gap-2">
+            <label htmlFor="email">Email</label>
+            <input pInputText id="email" formControlName="email" />
+        </div>
+
+        <div class="flex flex-column gap-2">
+            <label htmlFor="status">Status</label>
+            <p-select [options]="statuses" formControlName="status" optionLabel="label" optionValue="value"
+                placeholder="Selecione um status"></p-select>
+        </div>
+
+        <div class="flex flex-column gap-2">
+            <label htmlFor="comments">Comentários</label>
+            <textarea pInputTextarea id="comments" formControlName="comments" rows="5"></textarea>
+        </div>
+
+        <div class="flex justify-content-end gap-2 mt-4">
+            <p-button label="Cancelar" severity="secondary" (click)="onCancel()"></p-button>
+            <p-button label="Salvar" type="submit" [disabled]="!leadForm.valid"></p-button>
+        </div>
+    </form>
+
+    <div *ngIf="isEditMode && leadId">
+        <p-divider></p-divider>
+        <app-properties-list [leadId]="leadId"></app-properties-list>
+    </div>
+</div>

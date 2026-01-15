@@ -1,0 +1,35 @@
+/* Add PrimeFlex grid if not already present or use custom grid */
+/* Since I am not using PrimeFlex library directly (needs install), I'll add basic grid classes here or install PrimeFlex. */
+/* I will assume I need to simulate basic grid or install primeflex. Installing is safer. */
+/* But for speed, I will use flexbox utilities that Primeng might provided or add basic flex CSS. */
+/* Actually, PrimeNG usually pairs with PrimeFlex. I'll add a few utility classes if PrimeFlex is not installed. */
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -1rem;
+    margin-left: -1rem;
+    margin-top: -1rem;
+}
+
+.col-12 {
+    flex: 0 0 auto;
+    padding: 1rem;
+    width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+    .md\:col-6 {
+        flex: 0 0 auto;
+        padding: 1rem;
+        width: 50%;
+    }
+}
+
+@media screen and (min-width: 992px) {
+    .lg\:col-3 {
+        flex: 0 0 auto;
+        padding: 1rem;
+        width: 25%;
+    }
+}

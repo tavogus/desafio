@@ -1,0 +1,42 @@
+<div class="p-4">
+    <div class="flex justify-content-between align-items-center mb-4">
+        <h1 class="text-3xl font-bold m-0">Dashboard</h1>
+        <p-button label="Gerenciar Leads" icon="pi pi-users" routerLink="/leads"></p-button>
+    </div>
+
+    <div class="grid">
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card header="Total de Leads" styleClass="h-full">
+                <div class="text-4xl font-bold text-primary">{{ totalLeads }}</div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-6 lg:col-3">
+            <p-card header="Total de Propriedades" styleClass="h-full">
+                <div class="text-4xl font-bold text-orange-500">{{ totalProperties }}</div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-6 lg:col-3">
+            <!-- Placeholder for other metrics -->
+            <p-card header="Região de Atuação" styleClass="h-full">
+                <div class="text-xl">Minas Gerais (MG)</div>
+            </p-card>
+        </div>
+    </div>
+
+    <div class="grid mt-4">
+        <div class="col-12 md:col-6">
+            <p-card header="Leads por Status" styleClass="h-full">
+                <div class="flex justify-content-center">
+                    <p-chart type="pie" [data]="leadsByStatusData" [options]="leadsByStatusOptions"
+                        height="300px"></p-chart>
+                </div>
+            </p-card>
+        </div>
+        <div class="col-12 md:col-6">
+            <p-card header="Propriedades por Município" styleClass="h-full">
+                <p-chart type="bar" [data]="propertiesByCityData" [options]="propertiesByCityOptions"
+                    height="300px"></p-chart>
+            </p-card>
+        </div>
+    </div>
+</div>

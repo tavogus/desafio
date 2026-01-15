@@ -1,0 +1,64 @@
+<div class="mt-4">
+    <div class="flex justify-content-between align-items-center mb-3">
+        <h3 class="m-0">Propriedades Rurais</h3>
+        <p-button label="Nova Propriedade" icon="pi pi-plus" size="small" [outlined]="true"
+            (click)="showDialog()"></p-button>
+    </div>
+
+    <p-table [value]="properties" [tableStyle]="{ 'min-width': '40rem' }">
+        <ng-template pTemplate="header">
+            <tr>
+                <th>Nome</th>
+                <th>Cultura</th>
+                <th>Município</th>
+                <th>Área (ha)</th>
+                <th>Ações</th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-property>
+            <tr>
+                <td>{{ property.name }}</td>
+                <td>{{ property.culture }}</td>
+                <td>{{ property.city }}</td>
+                <td>{{ property.area }}</td>
+                <td>
+                    <p-button icon="pi pi-pencil" [rounded]="true" [text]="true" severity="secondary"
+                        (click)="editProperty(property)"></p-button>
+                    <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                        (click)="deleteProperty(property.id)"></p-button>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="4" class="text-center">Nenhuma propriedade cadastrada.</td>
+            </tr>
+        </ng-template>
+    </p-table>
+
+    <p-dialog [(visible)]="displayDialog" [header]="isEditMode ? 'Editar Propriedade' : 'Nova Propriedade'"
+        [modal]="true" [style]="{ width: '400px' }">
+        <form [formGroup]="propertyForm" (ngSubmit)="saveProperty()" class="flex flex-column gap-3 mt-2">
+            <div class="flex flex-column gap-2">
+                <label htmlFor="propName">Nome</label>
+                <input pInputText id="propName" formControlName="name" />
+            </div>
+            <div class="flex flex-column gap-2">
+                <label htmlFor="culture">Cultura</label>
+                <input pInputText id="culture" formControlName="culture" />
+            </div>
+            <div class="flex flex-column gap-2">
+                <label htmlFor="city">Município</label>
+                <input pInputText id="city" formControlName="city" />
+            </div>
+            <div class="flex flex-column gap-2">
+                <label htmlFor="area">Área (hectares)</label>
+                <p-inputNumber id="area" formControlName="area" mode="decimal" [minFractionDigits]="2"></p-inputNumber>
+            </div>
+            <div class="flex justify-content-end gap-2 mt-4">
+                <p-button label="Cancelar" severity="secondary" (click)="displayDialog = false"></p-button>
+                <p-button label="Salvar" type="submit" [disabled]="!propertyForm.valid"></p-button>
+            </div>
+        </form>
+    </p-dialog>
+</div>
